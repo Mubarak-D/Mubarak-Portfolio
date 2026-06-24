@@ -5,13 +5,13 @@
         <meta name="viewport" content="width=device-width, initial-scale=1.0" />
         <meta
             name="description"
-            content="Ahamed Mubarak — Full-stack developer and entrepreneur from Galle, Sri Lanka. Building and operating Renoir and Baken Bloom in 2026."
+            content="Ahamed Fasni Ahamed Mubarak — full-stack developer from Sri Lanka with React, Next.js, Node.js, Flutter, FastAPI, and live business experience."
         />
-        <title>Ahamed Mubarak · Developer & Entrepreneur</title>
+        <title>Ahamed Mubarak · Full-Stack Developer</title>
         <link rel="preconnect" href="https://fonts.googleapis.com" />
         <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
         <link
-            href="https://fonts.googleapis.com/css2?family=Space+Grotesk:wght@400;500;600;700&family=Inter:wght@300;400;500&display=swap"
+            href="https://fonts.googleapis.com/css2?family=Fraunces:opsz,wght@9..144,400;9..144,500;9..144,600;9..144,700&family=IBM+Plex+Sans:wght@300;400;500;600&display=swap"
             rel="stylesheet"
         />
         <style>
@@ -30,8 +30,8 @@
                 --muted: #94a3bd;
                 --faint: #51607a;
                 --green: #3fb950;
-                --font-d: 'Space Grotesk', sans-serif;
-                --font-b: 'Inter', sans-serif;
+                --font-d: 'Fraunces', serif;
+                --font-b: 'IBM Plex Sans', sans-serif;
                 --r: 12px;
                 --r-sm: 8px;
                 --t: 0.25s cubic-bezier(0.4, 0, 0.2, 1);
@@ -629,6 +629,119 @@
                 padding: 3px 8px;
             }
 
+            /* cv scope */
+            #cv-scope {
+                max-width: calc(var(--mw) + var(--px) * 2);
+            }
+            .scope-grid {
+                display: grid;
+                grid-template-columns: repeat(12, minmax(0, 1fr));
+                gap: 14px;
+            }
+            .scope-card {
+                background:
+                    linear-gradient(180deg, rgba(255, 255, 255, 0.04), transparent 36%),
+                    var(--surface);
+                border: 1px solid var(--border);
+                border-radius: 18px;
+                padding: 22px;
+                box-shadow: 0 18px 50px rgba(0, 0, 0, 0.18);
+                overflow: hidden;
+            }
+            .scope-card.feature {
+                grid-column: span 12;
+                display: grid;
+                gap: 18px;
+            }
+            .scope-card.project {
+                grid-column: span 6;
+                display: flex;
+                flex-direction: column;
+                gap: 12px;
+            }
+            .scope-head {
+                display: flex;
+                flex-wrap: wrap;
+                align-items: center;
+                justify-content: space-between;
+                gap: 10px;
+            }
+            .scope-kicker {
+                font-size: 11px;
+                font-weight: 700;
+                letter-spacing: 0.11em;
+                text-transform: uppercase;
+                color: var(--cyan);
+            }
+            .scope-chip {
+                font-size: 11px;
+                color: var(--white);
+                border: 1px solid var(--border-2);
+                border-radius: 999px;
+                padding: 5px 10px;
+                background: rgba(255, 179, 71, 0.06);
+            }
+            .scope-title {
+                font-family: var(--font-d);
+                font-size: clamp(22px, 3.2vw, 34px);
+                letter-spacing: -0.03em;
+                line-height: 1.08;
+            }
+            .scope-copy {
+                font-size: 14px;
+                color: var(--muted);
+                line-height: 1.7;
+                max-width: 780px;
+            }
+            .scope-pills {
+                display: flex;
+                flex-wrap: wrap;
+                gap: 8px;
+            }
+            .scope-pill {
+                font-size: 11px;
+                font-weight: 500;
+                color: var(--muted);
+                background: rgba(255, 255, 255, 0.03);
+                border: 1px solid var(--border);
+                border-radius: 999px;
+                padding: 6px 10px;
+            }
+            .scope-link {
+                color: var(--amber);
+                font-size: 13px;
+                font-weight: 500;
+            }
+            .resume-strip {
+                margin-top: 14px;
+                display: grid;
+                grid-template-columns: repeat(2, minmax(0, 1fr));
+                gap: 14px;
+            }
+            .resume-card {
+                background:
+                    linear-gradient(180deg, rgba(255, 255, 255, 0.04), transparent 46%),
+                    var(--surface);
+                border: 1px solid var(--border);
+                border-radius: 18px;
+                padding: 22px;
+            }
+            .resume-title {
+                font-family: var(--font-d);
+                font-size: 18px;
+                letter-spacing: -0.02em;
+                margin-bottom: 12px;
+            }
+            .resume-list {
+                display: grid;
+                gap: 10px;
+            }
+            .resume-line {
+                color: var(--muted);
+                font-size: 14px;
+                line-height: 1.6;
+            }
+
             /* stack */
             .stk {
                 display: flex;
@@ -786,6 +899,16 @@
                 .proj-grid {
                     grid-template-columns: 1fr;
                 }
+                .scope-grid {
+                    grid-template-columns: 1fr;
+                }
+                .scope-card.feature,
+                .scope-card.project {
+                    grid-column: span 1;
+                }
+                .resume-strip {
+                    grid-template-columns: 1fr;
+                }
                 footer {
                     flex-direction: column;
                     gap: 8px;
@@ -805,6 +928,9 @@
                 }
                 .portrait-card {
                     min-height: 340px;
+                }
+                .scope-card.project {
+                    grid-column: span 12;
                 }
             }
             @media (prefers-reduced-motion: reduce) {
@@ -831,10 +957,11 @@
             <div class="nav-r">
                 <ul class="nav-links">
                     <li><a href="#businesses">Businesses</a></li>
+                    <li><a href="#cv-scope">CV Scope</a></li>
                     <li><a href="#stack">Skills</a></li>
                     <li><a href="#contact">Contact</a></li>
                 </ul>
-                <div class="badge"><span class="dot"></span>2 live businesses</div>
+                <div class="badge"><span class="dot"></span>2 live businesses · 4 CV projects</div>
             </div>
         </nav>
 
@@ -844,11 +971,12 @@
                 <div class="hero-copy">
                     <p class="eye">Developer · Entrepreneur · Builder</p>
                     <h1 class="hero-name">Ahamed Mubarak<em>.</em></h1>
-                    <p class="hero-sub">I build things that ship in 2026.</p>
+                    <p class="hero-sub">Full-stack developer, mobile builder, founder.</p>
                     <p class="hero-role">
-                        <strong>Full-stack web developer</strong> and founder based in Galle, Sri
-                        Lanka. I now focus on two live businesses, stronger digital systems, and
-                        cleaner brand execution.
+                        <strong>Full-stack developer</strong> and founder based in Sri Lanka. The
+                        portfolio now shows the real scope: two live businesses, a CV with
+                        shipped React, Flutter, Node.js, and FastAPI work, and the GitHub trail
+                        behind it.
                     </p>
                     <div class="stats">
                         <div>
@@ -870,6 +998,9 @@
                         <a href="Full_Stack_CV.pdf" target="_blank" rel="noopener" class="btn-b"
                             >Download CV ↗</a
                         >
+                        <a href="https://github.com/Mubarak-D" target="_blank" rel="noopener" class="btn-b"
+                            >GitHub ↗</a
+                        >
                     </div>
                 </div>
                 <aside class="hero-rail" aria-label="Profile and CV">
@@ -886,10 +1017,11 @@
                     </div>
                     <div class="cv-card">
                         <div class="cv-kicker">CV ready</div>
-                        <div class="cv-title">Ahamed Mubarak</div>
+                        <div class="cv-title">Ahamed Fasni Ahamed Mubarak</div>
                         <p class="cv-copy">
-                            File linked: Full_Stack_CV.pdf. When you add the portrait, I can tighten
-                            this block around the photo and CV details.
+                            Full-stack developer profile with React, Next.js, Node.js, Flutter,
+                            FastAPI, MongoDB, JWT auth, payments, and ML-backed categorization.
+                            The PDF and the page now tell the same story.
                         </p>
                         <div class="cv-links">
                             <a href="Full_Stack_CV.pdf" target="_blank" rel="noopener" class="btn-a"
@@ -972,6 +1104,169 @@
             </div>
         </section>
 
+        <!-- ── CV SCOPE ─────────────────────────────────── -->
+        <section id="cv-scope" aria-labelledby="cv-scope-title">
+            <p class="s-label rv">CV Scope</p>
+            <h2 class="s-title rv" id="cv-scope-title">What the PDF actually proves</h2>
+            <p class="s-desc rv">
+                This section turns the CV into visible portfolio content: full-stack web, Flutter
+                mobile, backend APIs, machine-learning services, and leadership experience.
+            </p>
+
+            <div class="scope-grid">
+                <article class="scope-card feature rv">
+                    <div class="scope-head">
+                        <span class="scope-kicker">Profile</span>
+                        <span class="scope-chip">React · Node.js · Flutter</span>
+                    </div>
+                    <h3 class="scope-title">Ahamed Fasni Ahamed Mubarak</h3>
+                    <p class="scope-copy">
+                        Computer Science undergraduate at IIT / University of Westminster
+                        delivery, with project work across Next.js frontends, Express and FastAPI
+                        backends, MongoDB, Flutter mobile, JWT auth, payments, and ML-assisted
+                        categorization.
+                    </p>
+                    <div class="scope-pills">
+                        <span class="scope-pill">Full-stack development</span>
+                        <span class="scope-pill">Mobile apps</span>
+                        <span class="scope-pill">API design</span>
+                        <span class="scope-pill">Payment flows</span>
+                        <span class="scope-pill">ML integration</span>
+                        <span class="scope-pill">GitHub: Mubarak-D</span>
+                    </div>
+                </article>
+
+                <article class="scope-card project rv">
+                    <div class="scope-head">
+                        <span class="scope-kicker">Featured Project</span>
+                        <a
+                            class="scope-link"
+                            href="https://github.com/Mubarak-D/Expense-Tracker"
+                            target="_blank"
+                            rel="noopener"
+                            >GitHub ↗</a
+                        >
+                    </div>
+                    <h3 class="scope-title" style="font-size: 24px">
+                        Expense Tracker with ML Categorization
+                    </h3>
+                    <p class="scope-copy">
+                        A full-stack expense platform with a React dashboard, Node.js API,
+                        MongoDB, and a FastAPI ML service for automatic categorization.
+                    </p>
+                    <div class="scope-pills">
+                        <span class="scope-pill">JWT auth</span>
+                        <span class="scope-pill">Budgets</span>
+                        <span class="scope-pill">Recurrence</span>
+                        <span class="scope-pill">ML service</span>
+                    </div>
+                </article>
+
+                <article class="scope-card project rv">
+                    <div class="scope-head">
+                        <span class="scope-kicker">Featured Project</span>
+                        <a
+                            class="scope-link"
+                            href="https://github.com/Mubarak-D"
+                            target="_blank"
+                            rel="noopener"
+                            >GitHub ↗</a
+                        >
+                    </div>
+                    <h3 class="scope-title" style="font-size: 24px">Lakwedha Healthcare Platform</h3>
+                    <p class="scope-copy">
+                        Flutter app plus Node.js backend and pharmacy dashboard for prescription
+                        review, order tracking, and payment handling with strict workflow control.
+                    </p>
+                    <div class="scope-pills">
+                        <span class="scope-pill">Flutter</span>
+                        <span class="scope-pill">Riverpod</span>
+                        <span class="scope-pill">PayHere</span>
+                        <span class="scope-pill">State machine</span>
+                    </div>
+                </article>
+
+                <article class="scope-card project rv">
+                    <div class="scope-head">
+                        <span class="scope-kicker">Featured Project</span>
+                        <a
+                            class="scope-link"
+                            href="https://github.com/Mubarak-D/Food-Cabin"
+                            target="_blank"
+                            rel="noopener"
+                            >GitHub ↗</a
+                        >
+                    </div>
+                    <h3 class="scope-title" style="font-size: 24px">Food Cabin Galle Website</h3>
+                    <p class="scope-copy">
+                        A responsive restaurant site built with Next.js, TypeScript, Tailwind CSS,
+                        and Framer Motion, with ordering pushed through WhatsApp.
+                    </p>
+                    <div class="scope-pills">
+                        <span class="scope-pill">Animated UI</span>
+                        <span class="scope-pill">Mobile-first</span>
+                        <span class="scope-pill">WhatsApp ordering</span>
+                        <span class="scope-pill">Brand site</span>
+                    </div>
+                </article>
+
+                <article class="scope-card project rv">
+                    <div class="scope-head">
+                        <span class="scope-kicker">Featured Project</span>
+                        <a
+                            class="scope-link"
+                            href="https://github.com/Mubarak-D/smart-campus-sensor-api"
+                            target="_blank"
+                            rel="noopener"
+                            >GitHub ↗</a
+                        >
+                    </div>
+                    <h3 class="scope-title" style="font-size: 24px">Smart Campus Sensor API</h3>
+                    <p class="scope-copy">
+                        Java REST API with structured JSON errors, nested sensor readings, and
+                        filterable room and sensor data for a university-style backend system.
+                    </p>
+                    <div class="scope-pills">
+                        <span class="scope-pill">Java</span>
+                        <span class="scope-pill">JAX-RS</span>
+                        <span class="scope-pill">Grizzly</span>
+                        <span class="scope-pill">REST</span>
+                    </div>
+                </article>
+            </div>
+
+            <div class="resume-strip">
+                <article class="resume-card rv">
+                    <h3 class="resume-title">Education</h3>
+                    <div class="resume-list">
+                        <p class="resume-line">
+                            BSc (Hons) Computer Science, Informatics Institute of Technology,
+                            University of Westminster delivery, in progress.
+                        </p>
+                        <p class="resume-line">
+                            Foundation Certificate in Higher Education, Computer Science, IIT Sri
+                            Lanka.
+                        </p>
+                        <p class="resume-line">GCE Ordinary Level: 5A, 2B, 2C.</p>
+                    </div>
+                </article>
+                <article class="resume-card rv">
+                    <h3 class="resume-title">Leadership & Activities</h3>
+                    <div class="resume-list">
+                        <p class="resume-line">
+                            Batch Representative at IIT, keeping communication organized between
+                            students and lecturers.
+                        </p>
+                        <p class="resume-line">
+                            Group project contributor across backend, mobile, and payment-flow
+                            implementation in multi-developer work.
+                        </p>
+                        <p class="resume-line">Spoken languages: English, Sinhala, Tamil.</p>
+                    </div>
+                </article>
+            </div>
+        </section>
+
         <!-- ── STACK ─────────────────────────────────────── -->
         <section id="stack" aria-labelledby="stack-title">
             <p class="s-label rv">Technical Skills</p>
@@ -983,8 +1278,12 @@
             <div class="stk rv">
                 <span class="stk-t p">Next.js</span>
                 <span class="stk-t p">React</span>
+                <span class="stk-t p">TypeScript</span>
                 <span class="stk-t p">JavaScript</span>
                 <span class="stk-t p">Python</span>
+                <span class="stk-t p">Flutter</span>
+                <span class="stk-t p">FastAPI</span>
+                <span class="stk-t p">Express.js</span>
                 <span class="stk-t p">MySQL</span>
                 <span class="stk-t">HTML · CSS</span>
                 <span class="stk-t">Tailwind CSS</span>
@@ -992,9 +1291,17 @@
                 <span class="stk-t">REST APIs</span>
                 <span class="stk-t">C#</span>
                 <span class="stk-t">Java</span>
+                <span class="stk-t">Dart</span>
                 <span class="stk-t">Git · GitHub</span>
                 <span class="stk-t">Netlify</span>
                 <span class="stk-t">Vercel</span>
+                <span class="stk-t">MongoDB</span>
+                <span class="stk-t">Mongoose</span>
+                <span class="stk-t">JWT Auth</span>
+                <span class="stk-t">PayHere</span>
+                <span class="stk-t">Riverpod</span>
+                <span class="stk-t">Dio</span>
+                <span class="stk-t">Framer Motion</span>
                 <span class="stk-t">DNS Management</span>
                 <span class="stk-t">SEO · JSON-LD</span>
                 <span class="stk-t">WhatsApp Integration</span>
@@ -1005,8 +1312,7 @@
         <!-- ── EDU ─────────────────────────────────────── -->
         <div class="edu rv">
             <div class="edu-pill">
-                📚 <span>BSc Computer Science</span> · IIT Sri Lanka (Univ. of Westminster) · 3rd
-                Year
+                📚 <span>BSc Computer Science</span> · IIT Sri Lanka · University of Westminster
             </div>
             <div class="edu-pill">📍 <span>Gintota, Galle</span> · Sri Lanka</div>
             <div class="edu-pill">
@@ -1017,6 +1323,16 @@
                     rel="noopener"
                     style="color: var(--amber)"
                     >github.com/Mubarak-D</a
+                >
+            </div>
+            <div class="edu-pill">
+                in
+                <a
+                    href="https://www.linkedin.com/in/ahamed-mubarak-8b179133a/"
+                    target="_blank"
+                    rel="noopener"
+                    style="color: var(--amber)"
+                    >linkedin.com/in/ahamed-mubarak-8b179133a</a
                 >
             </div>
         </div>
@@ -1076,7 +1392,7 @@
                         entries.forEach((e) => {
                             if (!e.isIntersecting) return;
                             const el = e.target;
-                            const parent = el.closest('.proj-grid,.stk,.edu');
+                            const parent = el.closest('.proj-grid,.stk,.edu,.scope-grid,.resume-strip');
                             const delay = parent ? [...parent.children].indexOf(el) * 75 : 0;
                             setTimeout(() => el.classList.add('on'), delay);
                             io.unobserve(el);

@@ -659,6 +659,157 @@
                 flex-direction: column;
                 gap: 12px;
             }
+            .preview-frame {
+                border: 1px solid rgba(255, 255, 255, 0.12);
+                border-radius: 16px;
+                overflow: hidden;
+                background: rgba(2, 8, 15, 0.78);
+                box-shadow:
+                    inset 0 1px 0 rgba(255, 255, 255, 0.05),
+                    0 16px 40px rgba(0, 0, 0, 0.22);
+            }
+            .preview-top {
+                display: flex;
+                align-items: center;
+                gap: 6px;
+                padding: 10px 12px;
+                border-bottom: 1px solid rgba(255, 255, 255, 0.08);
+                background: rgba(255, 255, 255, 0.03);
+            }
+            .preview-top span {
+                width: 9px;
+                height: 9px;
+                border-radius: 50%;
+                background: rgba(255, 255, 255, 0.12);
+            }
+            .preview-top span:nth-child(1) {
+                background: #ff6b6b;
+            }
+            .preview-top span:nth-child(2) {
+                background: #ffd166;
+            }
+            .preview-top span:nth-child(3) {
+                background: #3fb950;
+            }
+            .preview-body {
+                padding: 16px;
+                min-height: 162px;
+                display: grid;
+                gap: 12px;
+            }
+            .preview-grid {
+                display: grid;
+                grid-template-columns: 1.1fr 0.9fr;
+                gap: 10px;
+            }
+            .preview-panel {
+                border-radius: 12px;
+                border: 1px solid rgba(255, 255, 255, 0.08);
+                background: rgba(255, 255, 255, 0.04);
+                padding: 12px;
+                min-height: 100px;
+            }
+            .preview-panel.tall {
+                min-height: 132px;
+            }
+            .preview-kicker {
+                font-size: 10px;
+                letter-spacing: 0.12em;
+                text-transform: uppercase;
+                color: var(--cyan);
+                margin-bottom: 10px;
+            }
+            .preview-bar {
+                height: 8px;
+                border-radius: 999px;
+                background: rgba(255, 255, 255, 0.08);
+                margin-bottom: 8px;
+            }
+            .preview-bar.fill {
+                background: linear-gradient(90deg, var(--cyan), var(--amber));
+            }
+            .preview-stat {
+                display: grid;
+                gap: 6px;
+            }
+            .preview-stat strong {
+                font-family: var(--font-d);
+                font-size: 16px;
+                letter-spacing: -0.02em;
+            }
+            .preview-stat span {
+                font-size: 11px;
+                color: var(--muted);
+                line-height: 1.4;
+            }
+            .preview-mobile {
+                width: min(100%, 170px);
+                margin: 0 auto;
+                padding: 10px;
+                border-radius: 24px;
+                border: 1px solid rgba(255, 255, 255, 0.12);
+                background: linear-gradient(180deg, rgba(255, 255, 255, 0.06), rgba(255, 255, 255, 0.03));
+                box-shadow: inset 0 1px 0 rgba(255, 255, 255, 0.08);
+            }
+            .preview-mobile .screen {
+                border-radius: 16px;
+                min-height: 132px;
+                background: linear-gradient(180deg, rgba(4, 14, 22, 0.96), rgba(8, 22, 36, 0.94));
+                padding: 10px;
+                display: grid;
+                gap: 8px;
+            }
+            .preview-dot-row {
+                display: flex;
+                gap: 5px;
+            }
+            .preview-dot-row span {
+                width: 6px;
+                height: 6px;
+                border-radius: 50%;
+                background: rgba(255, 255, 255, 0.16);
+            }
+            .preview-chip-row {
+                display: flex;
+                flex-wrap: wrap;
+                gap: 6px;
+            }
+            .preview-chip {
+                font-size: 10px;
+                color: var(--white);
+                background: rgba(255, 255, 255, 0.05);
+                border: 1px solid rgba(255, 255, 255, 0.08);
+                border-radius: 999px;
+                padding: 4px 8px;
+            }
+            .preview-mini-card {
+                border-radius: 11px;
+                border: 1px solid rgba(255, 255, 255, 0.08);
+                background: rgba(255, 255, 255, 0.04);
+                padding: 9px;
+                display: grid;
+                gap: 5px;
+            }
+            .preview-mini-card strong {
+                font-size: 12px;
+                font-family: var(--font-d);
+                letter-spacing: -0.02em;
+            }
+            .preview-mini-card span {
+                font-size: 10px;
+                color: var(--muted);
+                line-height: 1.35;
+            }
+            .preview-footer {
+                display: flex;
+                justify-content: space-between;
+                align-items: center;
+                gap: 10px;
+            }
+            .preview-footer .preview-chip {
+                background: rgba(255, 179, 71, 0.08);
+                border-color: rgba(255, 179, 71, 0.2);
+            }
             .scope-head {
                 display: flex;
                 flex-wrap: wrap;
@@ -906,6 +1057,19 @@
                 .scope-card.project {
                     grid-column: span 1;
                 }
+                .preview-grid {
+                    grid-template-columns: 1fr;
+                }
+                .preview-body {
+                    padding: 12px;
+                }
+                .preview-mobile {
+                    width: 100%;
+                    max-width: 220px;
+                }
+                .preview-panel.tall {
+                    min-height: 110px;
+                }
                 .resume-strip {
                     grid-template-columns: 1fr;
                 }
@@ -1147,6 +1311,38 @@
                             >GitHub ↗</a
                         >
                     </div>
+                    <div class="preview-frame" aria-hidden="true">
+                        <div class="preview-top"><span></span><span></span><span></span></div>
+                        <div class="preview-body">
+                            <div class="preview-grid">
+                                <div class="preview-panel tall">
+                                    <div class="preview-kicker">Budget dashboard</div>
+                                    <div class="preview-stat">
+                                        <strong>Rs 124,800</strong>
+                                        <span>Tracked spend, live balance, and monthly targets</span>
+                                    </div>
+                                    <div class="preview-bar fill" style="width: 78%"></div>
+                                    <div class="preview-bar" style="width: 52%"></div>
+                                    <div class="preview-bar" style="width: 34%"></div>
+                                </div>
+                                <div class="preview-panel">
+                                    <div class="preview-kicker">Auto labels</div>
+                                    <div class="preview-mini-card" style="margin-bottom: 8px">
+                                        <strong>Transport</strong>
+                                        <span>Uber ride home detected through ML service</span>
+                                    </div>
+                                    <div class="preview-mini-card">
+                                        <strong>Food</strong>
+                                        <span>Recurring category cards with manual override</span>
+                                    </div>
+                                </div>
+                            </div>
+                            <div class="preview-footer">
+                                <span class="preview-chip">React dashboard</span>
+                                <span class="preview-chip">FastAPI ML</span>
+                            </div>
+                        </div>
+                    </div>
                     <h3 class="scope-title" style="font-size: 24px">
                         Expense Tracker with ML Categorization
                     </h3>
@@ -1173,6 +1369,30 @@
                             >GitHub ↗</a
                         >
                     </div>
+                    <div class="preview-frame" aria-hidden="true">
+                        <div class="preview-top"><span></span><span></span><span></span></div>
+                        <div class="preview-body" style="padding-bottom: 14px">
+                            <div class="preview-mobile">
+                                <div class="screen">
+                                    <div class="preview-dot-row">
+                                        <span></span><span></span><span></span>
+                                    </div>
+                                    <div class="preview-mini-card">
+                                        <strong>Prescription review</strong>
+                                        <span>Pending: 4 orders, 2 doctor notes, 1 payment</span>
+                                    </div>
+                                    <div class="preview-chip-row">
+                                        <span class="preview-chip">PayHere</span>
+                                        <span class="preview-chip">Riverpod</span>
+                                    </div>
+                                    <div class="preview-mini-card">
+                                        <strong>Order state</strong>
+                                        <span>Placed → Confirmed → Preparing → Ready</span>
+                                    </div>
+                                </div>
+                            </div>
+                        </div>
+                    </div>
                     <h3 class="scope-title" style="font-size: 24px">Lakwedha Healthcare Platform</h3>
                     <p class="scope-copy">
                         Flutter app plus Node.js backend and pharmacy dashboard for prescription
@@ -1197,6 +1417,39 @@
                             >GitHub ↗</a
                         >
                     </div>
+                    <div class="preview-frame" aria-hidden="true">
+                        <div class="preview-top"><span></span><span></span><span></span></div>
+                        <div class="preview-body">
+                            <div class="preview-grid">
+                                <div class="preview-panel">
+                                    <div class="preview-kicker">Restaurant hero</div>
+                                    <div class="preview-stat">
+                                        <strong>Fresh brownies</strong>
+                                        <span>Mobile-first landing section with CTA to order on WhatsApp</span>
+                                    </div>
+                                    <div class="preview-chip-row" style="margin-top: 10px">
+                                        <span class="preview-chip">Delivery</span>
+                                        <span class="preview-chip">Pickup</span>
+                                    </div>
+                                </div>
+                                <div class="preview-panel tall">
+                                    <div class="preview-kicker">Menu cards</div>
+                                    <div class="preview-mini-card" style="margin-bottom: 8px">
+                                        <strong>Chocolate box</strong>
+                                        <span>Best seller with price and quick order action</span>
+                                    </div>
+                                    <div class="preview-mini-card">
+                                        <strong>Assorted tray</strong>
+                                        <span>Batch-style presentation for easy browsing</span>
+                                    </div>
+                                </div>
+                            </div>
+                            <div class="preview-footer">
+                                <span class="preview-chip">Next.js</span>
+                                <span class="preview-chip">Framer Motion</span>
+                            </div>
+                        </div>
+                    </div>
                     <h3 class="scope-title" style="font-size: 24px">Food Cabin Galle Website</h3>
                     <p class="scope-copy">
                         A responsive restaurant site built with Next.js, TypeScript, Tailwind CSS,
@@ -1220,6 +1473,28 @@
                             rel="noopener"
                             >GitHub ↗</a
                         >
+                    </div>
+                    <div class="preview-frame" aria-hidden="true">
+                        <div class="preview-top"><span></span><span></span><span></span></div>
+                        <div class="preview-body">
+                            <div class="preview-panel tall">
+                                <div class="preview-kicker">API explorer</div>
+                                <div class="preview-mini-card" style="margin-bottom: 8px">
+                                    <strong>GET /rooms?zone=A</strong>
+                                    <span>{ "sensorCount": 14, "active": true }</span>
+                                </div>
+                                <div class="preview-mini-card" style="margin-bottom: 8px">
+                                    <strong>GET /sensors/12/readings</strong>
+                                    <span>{ "temperature": 24.8, "humidity": 61 }</span>
+                                </div>
+                                <div class="preview-bar fill" style="width: 86%"></div>
+                                <div class="preview-bar" style="width: 48%"></div>
+                            </div>
+                            <div class="preview-footer">
+                                <span class="preview-chip">Java</span>
+                                <span class="preview-chip">REST JSON</span>
+                            </div>
+                        </div>
                     </div>
                     <h3 class="scope-title" style="font-size: 24px">Smart Campus Sensor API</h3>
                     <p class="scope-copy">

@@ -2,7 +2,13 @@
 // Browsers only allow audio after a user gesture, so nothing plays until the first tap/click.
 // Haptics use navigator.vibrate: Android Chrome/Firefox; iOS Safari has no web vibration API.
 let ctx;
-let on = localStorage.getItem('sound') !== 'off';
+// storage can throw when blocked; sound then defaults on and the toggle still works for the visit
+const store = (v) => {
+  try {
+    return v === undefined ? localStorage.getItem('sound') : localStorage.setItem('sound', v);
+  } catch {}
+};
+let on = store() !== 'off';
 
 function tone(freq, { to, dur = 0.08, type = 'sine', gain = 0.05, delay = 0 } = {}) {
   if (!on) return;
@@ -29,7 +35,7 @@ export const feel = {
   },
   toggle() {
     on = !on;
-    localStorage.setItem('sound', on ? 'on' : 'off');
+    store(on ? 'on' : 'off');
     if (on) tone(660, { to: 990, dur: 0.12, type: 'triangle', gain: 0.05 });
     return on;
   },

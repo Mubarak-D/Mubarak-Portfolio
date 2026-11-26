@@ -843,6 +843,16 @@ html.over-glass {
   padding: clamp(20px, 3vw, 48px);
 }
 
+.visual--shot {
+  padding: 0;
+}
+.visual--shot img {
+  width: 100%;
+  height: 100%;
+  object-fit: cover;
+  object-position: top left;
+}
+
 /* architecture flow diagrams (real system topology, not fake UI) */
 .flow {
   width: 100%;
@@ -1095,6 +1105,10 @@ html.over-glass {
   .stack-card .visual {
     min-height: 340px;
   }
+  .stack-card .visual--shot {
+    min-height: 0;
+    aspect-ratio: 16 / 10;
+  }
 }
 @media (max-width: 767px) {
   :root {
@@ -1201,6 +1215,11 @@ html.over-glass {
   }
   .biz .visual {
     padding: 24px 16px;
+  }
+  .biz .visual--shot,
+  .stack-card .visual--shot {
+    aspect-ratio: 16 / 10;
+    padding: 0;
   }
   .biz__body {
     padding: 18px 14px 14px;

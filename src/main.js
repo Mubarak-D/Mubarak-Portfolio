@@ -129,8 +129,11 @@ async function uncover(next) {
 /* ---------- first-load preloader ---------- */
 async function preload(container) {
   const loader = document.querySelector('.loader');
-  const firstVisit = !sessionStorage.getItem('seen');
-  sessionStorage.setItem('seen', '1');
+  let firstVisit = true;
+  try {
+    firstVisit = !sessionStorage.getItem('seen');
+    sessionStorage.setItem('seen', '1');
+  } catch {} // storage can be blocked (private mode, sandboxed frames): just show the loader
   if (reduce || !firstVisit) {
     loader.remove();
     gl?.intro();

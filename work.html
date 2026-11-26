@@ -1,0 +1,144 @@
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1" />
+    <title>Work, Ahamed Mubarak</title>
+    <meta name="description" content="Twelve delivered projects: an ML expense tracker, a Flutter healthcare platform, Muscula Nutrition, a crypto signal engine, a Java sensor API and client sites across Galle." />
+    <meta name="theme-color" content="#1b1e25" />
+    <link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 64 64'%3E%3Ccircle cx='32' cy='32' r='28' fill='%23ff6b3d'/%3E%3C/svg%3E" />
+    <script>document.documentElement.classList.add('js');</script>
+    <script type="module" src="/src/main.js"></script>
+  </head>
+  <body>
+    <!--@shell-->
+    <main id="content" data-barba="wrapper">
+      <div data-barba="container" data-barba-namespace="work">
+        <section class="page-hero">
+          <h1 class="page-hero__title"><span data-hero>Work</span><sup data-hero-fade>(12)</sup></h1>
+          <p class="lede" data-hero-fade>Twelve projects, from launch sites to ML and backend systems. Every one delivered.</p>
+        </section>
+
+        <section class="wrap stack" data-stack aria-label="Featured projects">
+          <article class="stack-card glass" id="expense" style="--i: 0">
+            <div class="stack-card__body">
+              <div>
+                <p class="kicker">Full-stack, ML</p>
+                <h2 class="stack-card__title">ETML: Expense Tracker with ML categorisation</h2>
+              </div>
+              <p>A Flutter app on a Node.js, Express and MongoDB API, with a FastAPI and scikit-learn service that predicts each expense category and learns from manual corrections. Budgets, goals, recurring expenses and an insights dashboard on top.</p>
+              <div class="chips"><span class="chip">Flutter</span><span class="chip">JWT auth</span><span class="chip">scikit-learn</span><span class="chip">Budgets</span></div>
+              <div class="stack-card__links"><a class="btn btn--accent" href="https://github.com/Mubarak-D/Expense-Tracker" target="_blank" rel="noopener" data-magnetic>Source on GitHub <!--@icon:arrow-up-right--></a></div>
+            </div>
+            <div class="visual"><div class="flow" data-flow aria-label="Architecture: Flutter app calls a Node.js Express API backed by MongoDB, which calls a FastAPI scikit-learn categoriser"><div class="flow__row"><span class="flow__node glass">Flutter app<small>dashboard</small></span><span class="flow__link"></span><span class="flow__node glass">Node.js + Express<small>REST, JWT</small></span><span class="flow__link"></span><span class="flow__node glass">MongoDB<small>Mongoose</small></span></div><div class="flow__row flow__indent"><span class="flow__link"></span><span class="flow__node flow__node--accent">FastAPI<small>scikit-learn</small></span></div></div></div>
+            <span class="dim" aria-hidden="true"></span>
+          </article>
+          <article class="stack-card glass" id="lakwedha" style="--i: 1">
+            <div class="stack-card__body">
+              <div>
+                <p class="kicker">Mobile, payments</p>
+                <h2 class="stack-card__title">Lakwedha Healthcare Platform</h2>
+              </div>
+              <p>A Flutter app, a Node.js backend and a pharmacy dashboard for prescription review, order tracking and payments. Orders move through a strict state machine so nothing skips a step.</p>
+              <div class="chips"><span class="chip">Flutter</span><span class="chip">Riverpod</span><span class="chip">PayHere</span><span class="chip">State machine</span></div>
+              <div class="stack-card__links"><a class="btn btn--accent" href="https://github.com/Mubarak-D" target="_blank" rel="noopener" data-magnetic>GitHub profile <!--@icon:arrow-up-right--></a></div>
+            </div>
+            <div class="visual"><div class="flow" data-flow aria-label="Architecture: Flutter app and pharmacy dashboard talk to a Node.js backend with PayHere payments. Orders go Placed, Confirmed, Preparing, Ready"><div class="flow__row"><span class="flow__node glass">Flutter app<small>Riverpod, Dio</small></span><span class="flow__link"></span><span class="flow__node glass">Node.js backend<small>workflow rules</small></span><span class="flow__link"></span><span class="flow__node glass">Pharmacy<small>dashboard</small></span></div><div class="flow__row flow__indent"><span class="flow__link"></span><span class="flow__node flow__node--accent">PayHere<small>payments</small></span></div><div class="flow__row"><span class="flow__node glass">Placed</span><span class="flow__link"></span><span class="flow__node glass">Confirmed</span><span class="flow__link"></span><span class="flow__node glass">Preparing</span><span class="flow__link"></span><span class="flow__node glass">Ready</span></div></div></div>
+            <span class="dim" aria-hidden="true"></span>
+          </article>
+          <article class="stack-card glass" id="muscula" style="--i: 2">
+            <div class="stack-card__body">
+              <div>
+                <p class="kicker">Brand, commerce</p>
+                <h2 class="stack-card__title">Muscula Nutrition</h2>
+              </div>
+              <p>Launch site for Sri Lanka's first 27g high-protein bar. Next.js with anime.js motion, plus a product page, cart and order confirmation flow so the brand could take orders from day one.</p>
+              <div class="chips"><span class="chip">Next.js</span><span class="chip">anime.js</span><span class="chip">Cart flow</span><span class="chip">Brand launch</span></div>
+              <div class="stack-card__links"><a class="btn btn--accent" href="https://github.com/Mubarak-D/Muscula" target="_blank" rel="noopener" data-magnetic>Source on GitHub <!--@icon:arrow-up-right--></a></div>
+            </div>
+            <div class="visual"><div class="flow" data-flow aria-label="Flow: product page, cart, order confirmation, built in Next.js with anime.js"><div class="flow__row"><span class="flow__node glass">Product<small>Next.js</small></span><span class="flow__link"></span><span class="flow__node glass">Cart<small>state</small></span><span class="flow__link"></span><span class="flow__node flow__node--accent">Confirmation<small>order</small></span></div></div></div>
+            <span class="dim" aria-hidden="true"></span>
+          </article>
+          <article class="stack-card glass" id="crypto" style="--i: 3">
+            <div class="stack-card__body">
+              <div>
+                <p class="kicker">Python, data</p>
+                <h2 class="stack-card__title">Crypto Signal Desk</h2>
+              </div>
+              <p>A measurable signal engine. It pulls candles from Binance public market data, stores them in SQLite, computes indicators locally and turns their votes into BUY, SELL or HOLD. Every rule can be backtested, and signals are served over FastAPI.</p>
+              <div class="chips"><span class="chip">Python</span><span class="chip">FastAPI</span><span class="chip">SQLite</span><span class="chip">Backtesting</span></div>
+              <div class="stack-card__links"><a class="btn btn--accent" href="https://github.com/Mubarak-D/Crypto-Signal-Desk" target="_blank" rel="noopener" data-magnetic>Source on GitHub <!--@icon:arrow-up-right--></a></div>
+            </div>
+            <div class="visual"><div class="flow" data-flow aria-label="Pipeline: Binance candles into SQLite, indicators, a vote, then a FastAPI signal"><div class="flow__row"><span class="flow__node glass">Binance<small>OHLCV</small></span><span class="flow__link"></span><span class="flow__node glass">SQLite<small>candles</small></span><span class="flow__link"></span><span class="flow__node glass">Indicators<small>local</small></span></div><div class="flow__row flow__indent"><span class="flow__link"></span><span class="flow__node glass">Vote<small>BUY / SELL / HOLD</small></span><span class="flow__link"></span><span class="flow__node flow__node--accent">FastAPI<small>signal</small></span></div></div></div>
+            <span class="dim" aria-hidden="true"></span>
+          </article>
+          <article class="stack-card glass" id="campus" style="--i: 4">
+            <div class="stack-card__body">
+              <div>
+                <p class="kicker">Backend, Java</p>
+                <h2 class="stack-card__title">Smart Campus Sensor API</h2>
+              </div>
+              <p>A Java REST API on JAX-RS and Grizzly with filterable rooms and sensors, nested readings and structured JSON errors. Built like a university backend that has to stay up.</p>
+              <div class="chips"><span class="chip">Java</span><span class="chip">JAX-RS</span><span class="chip">Grizzly</span><span class="chip">REST</span></div>
+              <div class="stack-card__links"><a class="btn btn--accent" href="https://github.com/Mubarak-D/smart-campus-sensor-api" target="_blank" rel="noopener" data-magnetic>Source on GitHub <!--@icon:arrow-up-right--></a></div>
+            </div>
+            <div class="visual"><pre class="code glass" data-reveal><b>GET</b> /rooms?zone=A
+{ "sensorCount": <i>14</i>, "active": <i>true</i> }
+
+<b>GET</b> /sensors/12/readings
+[{ "temperature": <i>24.8</i>, "humidity": <i>61</i> }]</pre></div>
+            <span class="dim" aria-hidden="true"></span>
+          </article>
+        </section>
+
+        <section class="section wrap" aria-labelledby="more-title">
+          <h2 class="h2" id="more-title" data-split="words">More delivered work</h2>
+          <div class="rows" data-reveal="stagger">
+            <a class="row" data-row href="https://github.com/Mubarak-D/Charith_Flora" target="_blank" rel="noopener">
+              <h3 class="row__title">Charith Flora</h3>
+              <p class="row__desc">Fresh flowers and bouquets in Galle. Next.js storefront with local SEO.</p>
+              <span class="row__arrow"><!--@icon:arrow-up-right--></span>
+            </a>
+            <a class="row" data-row href="https://github.com/Mubarak-D/Seagull-Mart" target="_blank" rel="noopener">
+              <h3 class="row__title">Seagull Mart</h3>
+              <p class="row__desc">Imported chocolates and sweets in Galle, ordered over WhatsApp.</p>
+              <span class="row__arrow"><!--@icon:arrow-up-right--></span>
+            </a>
+            <a class="row" data-row href="https://github.com/Mubarak-D/Christina-Selection" target="_blank" rel="noopener">
+              <h3 class="row__title">Christina Selection</h3>
+              <p class="row__desc">Staff selection tool for Christina Jewellers on Next.js and Supabase auth.</p>
+              <span class="row__arrow"><!--@icon:arrow-up-right--></span>
+            </a>
+            <a class="row" data-row href="https://github.com/Mubarak-D" target="_blank" rel="noopener">
+              <h3 class="row__title">Food Cabin Galle</h3>
+              <p class="row__desc">Restaurant site in Next.js and Framer Motion with WhatsApp ordering.</p>
+              <span class="row__arrow"><!--@icon:arrow-up-right--></span>
+            </a>
+            <a class="row" data-row href="https://github.com/Mubarak-D/Mini-Blockchain-Sim" target="_blank" rel="noopener">
+              <h3 class="row__title">MiniCoin</h3>
+              <p class="row__desc">Blockchain simulator: proof of work, wallets, mempool and tamper detection.</p>
+              <span class="row__arrow"><!--@icon:arrow-up-right--></span>
+            </a>
+            <a class="row" data-row href="https://github.com/Mubarak-D/Omi" target="_blank" rel="noopener">
+              <h3 class="row__title">Omi</h3>
+              <p class="row__desc">The Sri Lankan card game in the browser, with three bot players and saved matches.</p>
+              <span class="row__arrow"><!--@icon:arrow-up-right--></span>
+            </a>
+            <a class="row" data-row href="https://github.com/Mubarak-D/SEO-Audit-Engine" target="_blank" rel="noopener">
+              <h3 class="row__title">SEO Audit Engine</h3>
+              <p class="row__desc">A Claude skill that audits sites for search engines and AI answers.</p>
+              <span class="row__arrow"><!--@icon:arrow-up-right--></span>
+            </a>
+          </div>
+        </section>
+
+        <section class="wrap next">
+          <p class="kicker">Next</p>
+          <a class="next__link" href="about.html">About</a>
+        </section>
+
+        <!--@footer-->
+      </div>
+    </main>
+  </body>
+</html>

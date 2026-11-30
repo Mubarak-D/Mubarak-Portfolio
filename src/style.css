@@ -972,7 +972,7 @@ html.over-glass {
 .portrait__img {
   border-radius: var(--r-media);
   overflow: hidden;
-  aspect-ratio: 4 / 5;
+  aspect-ratio: 1;
   /* backdrop for the cut-out portrait */
   background:
     radial-gradient(70% 55% at 75% 15%, rgba(255, 107, 61, 0.34), transparent 70%),

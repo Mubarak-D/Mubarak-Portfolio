@@ -42,7 +42,7 @@ vec3 disp(vec3 p){
 const STATES = {
   home: { x: 2.35, y: 0.45, s: 1.05 },
   work: { x: 2.6, y: 1.1, s: 0.55 },
-  about: { x: 0.7, y: 1.55, s: 0.48, dockNarrow: true }, // phone hero is all text: start docked,
+  about: { x: 0.05, y: -0.8, s: 0.4, dockNarrow: true }, // phone hero is all text: start docked,
 };
 
 export function initGL(canvas, { reduce = false } = {}) {
@@ -121,11 +121,17 @@ export function initGL(canvas, { reduce = false } = {}) {
   const accentMat = new THREE.MeshStandardMaterial({ color: '#ff6b3d', emissive: '#ff6b3d', emissiveIntensity: 1.4, roughness: 0.35 });
   const chromeMat = new THREE.MeshStandardMaterial({ color: '#d9d9de', metalness: 1, roughness: 0.12 });
   const sats = [
-    [new THREE.Mesh(new THREE.SphereGeometry(0.16, 32, 32), accentMat), 2.1, 0.0, 0.55],
-    [new THREE.Mesh(new THREE.SphereGeometry(0.09, 32, 32), chromeMat), 2.5, 2.1, 0.8],
-    [new THREE.Mesh(new THREE.TorusGeometry(0.22, 0.05, 24, 64), chromeMat), 1.9, 4.2, 0.42],
+    [new THREE.Mesh(new THREE.SphereGeometry(0.16, 32, 32), accentMat), 2.1, 0.0],
+    [new THREE.Mesh(new THREE.SphereGeometry(0.09, 32, 32), chromeMat), 2.5, 2.1],
+    [new THREE.Mesh(new THREE.TorusGeometry(0.22, 0.05, 24, 64), chromeMat), 1.9, 4.2],
   ];
-  sats.forEach(([m]) => orbit.add(m));
+  // satellites are placed once and stay put
+  for (const [m, r, a] of sats) {
+    m.position.set(Math.cos(a) * r, Math.sin(a * 1.3) * 0.5, Math.sin(a) * r);
+    m.rotation.x = a;
+    orbit.add(m);
+  }
+  orbit.rotation.set(0.5, 0, 0.25);
 
   const uniforms = { uTime: { value: 0 }, uAmp: { value: 0.2 }, uFreq: { value: 0.85 } };
   const mat = new THREE.MeshPhysicalMaterial({
@@ -172,7 +178,7 @@ export function initGL(canvas, { reduce = false } = {}) {
   rim.position.set(-3, -1.5, 1.5);
   scene.add(key, rim);
 
-  const target = { x: 0, y: 0, s: 1, amp: 0.2 };
+  const target = { x: 0, y: 0, s: 1, amp: 0.1 };
   const cur = { x: 0, y: 0, s: 0.001, rx: 0, ry: 0 };
   const pointer = { x: 0, y: 0, lx: 0, ly: 0 };
   let scrollP = 0;
@@ -209,7 +215,7 @@ export function initGL(canvas, { reduce = false } = {}) {
   addEventListener('resize', resize);
 
   function render(dt) {
-    const t = (uniforms.uTime.value += dt);
+    const t = (uniforms.uTime.value += dt * 0.3); // calm: slow the liquid
     // pointer velocity drives extra "liquid" agitation
     const speed = Math.min(1, Math.hypot(pointer.x - pointer.lx, pointer.y - pointer.ly) * 12);
     pointer.lx = pointer.x;
@@ -219,31 +225,25 @@ export function initGL(canvas, { reduce = false } = {}) {
     spin += spinV * dt;
 
     const k = 1 - Math.pow(0.0025, dt); // frame-rate independent ease
-    uniforms.uAmp.value += (target.amp + speed * 0.16 + pulseV * 0.4 - uniforms.uAmp.value) * k;
-    uniforms.uFreq.value = 0.85 + pulseV * 0.6;
+    uniforms.uAmp.value += (target.amp + speed * 0.02 + pulseV * 0.25 - uniforms.uAmp.value) * k;
+    uniforms.uFreq.value = 0.85 + pulseV * 0.25;
 
     // once past the hero, dock to the right edge as a small companion so body copy stays clean
     const edgeX = Math.tan(THREE.MathUtils.degToRad(camera.fov / 2)) * camera.position.z * camera.aspect * 0.9;
     const narrow = innerWidth < 768;
     const dock = narrow && STATES[stateName].dockNarrow ? 1 : THREE.MathUtils.smoothstep(screens, 0.15, 0.9);
     const tx = THREE.MathUtils.lerp(target.x, narrow ? edgeX * 1.35 : edgeX, dock);
-    const ty = THREE.MathUtils.lerp(target.y, Math.sin(t * 0.4) * 0.6 - 0.4 + scrollP * 0.8, dock);
-    cur.x += (tx + pointer.x * 0.25 - cur.x) * k * 0.8;
-    cur.y += (ty + pointer.y * 0.2 - cur.y) * k * 0.8;
+    const ty = THREE.MathUtils.lerp(target.y, -0.4, dock);
+    cur.x += (tx + pointer.x * 0.06 - cur.x) * k * 0.8;
+    cur.y += (ty + pointer.y * 0.05 - cur.y) * k * 0.8;
     const sTarget = introduced ? THREE.MathUtils.lerp(target.s, narrow ? 0.28 : 0.42, dock) * (1 + pulseV * 0.18) : 0.001;
     cur.s += (sTarget - cur.s) * k * 0.6;
-    cur.rx += (-pointer.y * 0.5 - cur.rx) * k;
-    cur.ry += (pointer.x * 0.7 - cur.ry) * k;
+    cur.rx += (-pointer.y * 0.12 - cur.rx) * k;
+    cur.ry += (pointer.x * 0.15 - cur.ry) * k;
 
     rig.position.set(cur.x, cur.y, 0);
     rig.scale.setScalar(Math.max(cur.s, 0.001));
-    blob.rotation.set(cur.rx + t * 0.05 + spin * 0.3, cur.ry + t * 0.08 + scrollP * Math.PI + spin, 0);
-    orbit.rotation.set(0.5 + cur.rx * 0.5, t * 0.25, 0.25);
-    for (const [m, r, phase, sp] of sats) {
-      const a = t * sp + phase;
-      m.position.set(Math.cos(a) * r, Math.sin(a * 1.3) * 0.5, Math.sin(a) * r);
-      m.rotation.x = a;
-    }
+    blob.rotation.set(cur.rx + t * 0.05 + spin * 0.3, cur.ry + t * 0.08 + spin, 0);
     bands.position.set(cur.x * 0.6, cur.y * 0.6, -3.2);
     bands.material.opacity += ((introduced ? 1 : 0) - bands.material.opacity) * k * 0.3;
 
@@ -271,7 +271,7 @@ export function initGL(canvas, { reduce = false } = {}) {
     introduced = true;
     Object.assign(cur, { x: target.x, y: target.y, s: target.s });
     bands.material.opacity = 1;
-    uniforms.uAmp.value = 0.18;
+    uniforms.uAmp.value = 0.1;
     render(0);
   } else {
     raf = requestAnimationFrame(loop);

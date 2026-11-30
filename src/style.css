@@ -485,7 +485,7 @@ html.over-glass {
 
 /* ---------- manifesto ---------- */
 .manifesto p {
-  font-size: clamp(1.9rem, 4.6vw, 4.8rem);
+  font-size: clamp(1.6rem, 3.1vw, 3.2rem);
   font-weight: 560;
   letter-spacing: -0.03em;
   line-height: 1.14;
@@ -533,8 +533,8 @@ html.over-glass {
 }
 .biz {
   flex: 0 0 auto;
-  width: min(86vw, 1320px);
-  height: min(74vh, 760px);
+  width: min(76vw, 1160px);
+  height: min(66vh, 660px);
   border-radius: var(--r-card);
   display: grid;
   grid-template-columns: 1.45fr 1fr;
@@ -549,7 +549,7 @@ html.over-glass {
   padding: clamp(20px, 2.4vw, 40px);
 }
 .biz__name {
-  font-size: clamp(2.6rem, 5vw, 5.4rem);
+  font-size: clamp(2.2rem, 3.8vw, 4rem);
   font-weight: 680;
   letter-spacing: -0.042em;
   line-height: 0.98;
@@ -645,7 +645,7 @@ html.over-glass {
   transform: scaleY(1);
 }
 .row__title {
-  font-size: clamp(1.9rem, 4.4vw, 4.6rem);
+  font-size: clamp(1.7rem, 3.4vw, 3.5rem);
   font-weight: 640;
   letter-spacing: -0.038em;
   line-height: 1.02;
@@ -755,7 +755,7 @@ html.over-glass {
    Work page
    ========================================================================== */
 .page-hero {
-  min-height: 82dvh;
+  min-height: 70dvh;
   display: grid;
   align-content: end;
   gap: 28px;
@@ -764,7 +764,7 @@ html.over-glass {
   margin: 0 auto;
 }
 .page-hero__title {
-  font-size: clamp(5rem, 24vw, 26rem);
+  font-size: clamp(4.5rem, 18vw, 19rem);
   font-weight: 740;
   letter-spacing: -0.055em;
   line-height: 0.86;
@@ -780,14 +780,15 @@ html.over-glass {
 }
 .stack {
   display: grid;
-  gap: 8vh;
+  gap: 12vh;
+  max-width: 1320px;
   padding-bottom: 12vh;
 }
 .stack-card {
   --dim: 0;
   position: sticky;
   top: calc(11vh + var(--i) * 16px);
-  min-height: min(76vh, 780px);
+  min-height: min(68vh, 680px);
   border-radius: var(--r-card);
   display: grid;
   grid-template-columns: minmax(0, 1fr) minmax(0, 1.15fr);
@@ -813,7 +814,7 @@ html.over-glass {
   padding: clamp(22px, 2.6vw, 44px);
 }
 .stack-card__title {
-  font-size: clamp(2.2rem, 4.2vw, 4.4rem);
+  font-size: clamp(1.9rem, 3.2vw, 3.3rem);
   font-weight: 660;
   letter-spacing: -0.038em;
   line-height: 1.02;
@@ -948,10 +949,13 @@ html.over-glass {
   margin: 0 auto;
 }
 .about-hero__title {
-  font-size: clamp(2.8rem, 6.6vw, 7rem);
+  font-size: clamp(2.1rem, 4.2vw, 4.2rem);
   font-weight: 680;
   letter-spacing: -0.042em;
-  line-height: 1.02;
+  line-height: 1.08;
+}
+.about-hero .lede {
+  font-size: 1.02rem;
 }
 .about-hero__copy {
   display: grid;
@@ -969,12 +973,16 @@ html.over-glass {
   border-radius: var(--r-media);
   overflow: hidden;
   aspect-ratio: 4 / 5;
+  /* backdrop for the cut-out portrait */
+  background:
+    radial-gradient(70% 55% at 75% 15%, rgba(255, 107, 61, 0.34), transparent 70%),
+    #1f232b;
 }
 .portrait__img img {
   width: 100%;
   height: 100%;
   object-fit: cover;
-  object-position: 50% 15%;
+  object-position: 50% 100%;
 }
 .portrait figcaption {
   display: flex;
@@ -1192,7 +1200,7 @@ html.over-glass {
     padding: 0 16px;
   }
   .manifesto p {
-    font-size: 1.85rem;
+    font-size: 1.5rem;
     line-height: 1.2;
   }
 
@@ -1226,7 +1234,7 @@ html.over-glass {
     gap: 18px;
   }
   .biz__name {
-    font-size: 2.6rem;
+    font-size: 2.2rem;
   }
   .biz__body .btn {
     width: 100%;
@@ -1310,10 +1318,10 @@ html.over-glass {
     padding-top: 100px;
   }
   .page-hero__title {
-    font-size: 30vw;
+    font-size: 26vw;
   }
   .stack {
-    gap: 20px;
+    gap: 32px;
   }
   .stack-card {
     position: relative;
@@ -1326,7 +1334,7 @@ html.over-glass {
     gap: 20px;
   }
   .stack-card__title {
-    font-size: 2.1rem;
+    font-size: 1.85rem;
   }
   .stack-card .visual {
     min-height: 0;
@@ -1361,7 +1369,7 @@ html.over-glass {
     padding-top: 100px;
   }
   .about-hero__title {
-    font-size: 11vw;
+    font-size: 8.2vw;
   }
   .stat {
     padding-top: 24px;

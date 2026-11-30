@@ -234,8 +234,8 @@ function hpan(scope) {
   });
 }
 
-/** Single marquee per page; Lenis velocity speeds it up and skews it. */
-function marquee(scope, { lenis }) {
+/** Single marquee per page; scrolls at one steady speed. */
+function marquee(scope) {
   return [...scope.querySelectorAll('[data-marquee]')].map((el) => {
     const track = el.querySelector('.marquee__track');
     for (const n of [...track.children]) {
@@ -245,16 +245,7 @@ function marquee(scope, { lenis }) {
     }
     if (reduce) return null;
     const ctl = animate(track, { x: ['0%', '-50%'] }, { duration: 38, ease: 'linear', repeat: Infinity });
-    if (!lenis) return () => ctl.stop();
-    const onScroll = ({ velocity }) => {
-      ctl.speed = 1 + Math.min(Math.abs(velocity) * 0.18, 7);
-      el.style.transform = `skewX(${clamp(-14, 14, -velocity * 0.7)}deg)`;
-    };
-    lenis.on('scroll', onScroll);
-    return () => {
-      ctl.stop();
-      lenis.off('scroll', onScroll);
-    };
+    return () => ctl.stop();
   });
 }
 
@@ -358,8 +349,8 @@ function giant(scope) {
 }
 
 /** Mount everything for a page container; returns cleanups. */
-export function initPage(scope, ctx) {
-  return [revealText, reveal, scrub, magnetic, tilt, counters, hpan, (s) => marquee(s, ctx), rows, stack, flows, unveil, giant]
+export function initPage(scope) {
+  return [revealText, reveal, scrub, magnetic, tilt, counters, hpan, marquee, rows, stack, flows, unveil, giant]
     .flatMap((fn) => fn(scope))
     .filter((f) => typeof f === 'function');
 }

@@ -79,7 +79,7 @@ addEventListener('resize', () => setActive(document.querySelector('[data-barba="
 /* ---------- page lifecycle ---------- */
 let cleanups = [];
 function mount(container) {
-  cleanups = initPage(container, { lenis, gl });
+  cleanups = initPage(container);
   const ns = container.dataset.barbaNamespace;
   setActive(ns);
   gl?.setState(ns);
@@ -182,6 +182,8 @@ barba.init({
       once: ({ next }) => {
         mount(next.container);
         jumpTo(next.container, location.hash.slice(1));
+        // on a direct #hash load the browser scrolls again by itself and overshoots on sticky cards: redo ours after it
+        if (location.hash) addEventListener('load', () => requestAnimationFrame(() => jumpTo(next.container, location.hash.slice(1))), { once: true });
         preload(next.container); // detached: the loader covers the page, Barba needn't wait
       },
       leave: ({ current, next }) => (reduce ? null : cover(current.container, next.url.href)),

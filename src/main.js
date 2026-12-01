@@ -16,6 +16,8 @@ if (navigator.userAgentData?.brands?.some((b) => b.brand === 'Chromium')) html.c
 const gl = initGL(document.getElementById('gl'), { reduce });
 const lenis = reduce ? null : new Lenis({ lerp: 0.085, autoRaf: true });
 lenis?.on('scroll', (l) => gl?.setScroll(l.progress, l.scroll / innerHeight));
+// reduced motion has no Lenis: feed the blob native scroll so it still clears the copy
+if (!lenis) addEventListener('scroll', () => gl?.setScroll(0, scrollY / innerHeight), { passive: true });
 
 /* ---------- pointer: glass highlight, hover ticks, blob cursor ---------- */
 const INTERACTIVE = 'a, button, [data-row]';
@@ -74,6 +76,8 @@ function setActive(ns, instant) {
   animate(pill, to, { type: 'spring', stiffness: 210, damping: 22 });
   animate(pill, { scaleY: [1, 0.62, 1.08, 1] }, { duration: 0.65, ease: EASE });
 }
+// re-measure once Geist lands: measured against the fallback font the pill comes out the wrong size
+document.fonts?.ready.then(() => setActive(document.querySelector('[data-barba="container"]')?.dataset.barbaNamespace, true));
 addEventListener('resize', () => setActive(document.querySelector('[data-barba="container"]')?.dataset.barbaNamespace, true));
 
 /* ---------- page lifecycle ---------- */

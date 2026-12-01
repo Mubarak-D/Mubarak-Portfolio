@@ -206,15 +206,24 @@ function counters(scope) {
   });
 }
 
-/** Pinned horizontal pan: vertical scroll drives the track sideways (desktop only). */
+/** Pinned horizontal pan: vertical scroll drives the track sideways. Phones too, when a card fits the screen. */
 function hpan(scope) {
   return [...scope.querySelectorAll('[data-hpan]')].map((el) => {
-    if (reduce || !wide()) return null;
+    if (reduce) return null;
     el.classList.add('is-pinned');
     const track = el.querySelector('.hpan__track');
     const bar = el.querySelector('.hpan__bar');
+    // short phones: a pinned card taller than the screen would hide its own text, so keep the plain stack
+    if (!wide() && track.offsetHeight > innerHeight - 64) {
+      el.classList.remove('is-pinned');
+      return null;
+    }
     let dist = 0;
+    let w = 0;
     const measure = () => {
+      // phones fire resize on every URL-bar show/hide; re-measuring then would jump the page mid-scroll
+      if (innerWidth === w) return;
+      w = innerWidth;
       dist = track.scrollWidth - innerWidth;
       el.style.height = `${dist + innerHeight}px`;
     };
@@ -293,6 +302,27 @@ function stack(scope) {
   });
 }
 
+/**
+ * Phones skip the sticky stack (long cards would cover copy mid-read). Instead each card rises in as it
+ * enters and settles back, same scale + dim language, only once its bottom is well into the top third.
+ */
+function cardFlow(scope) {
+  if (reduce || wide()) return [];
+  return [...scope.querySelectorAll('.stack-card, .hpan:not(.is-pinned) .biz')].flatMap((el) => {
+    let enter = 0;
+    let exit = 0;
+    const paint = () => {
+      el.style.opacity = 0.35 + 0.65 * enter;
+      el.style.transform = `translateY(${(1 - enter) * 56}px) scale(${(0.94 + 0.06 * enter) * (1 - 0.05 * exit)})`;
+      el.style.setProperty('--dim', exit * 0.6);
+    };
+    return [
+      scroll((p) => ((enter = p), paint()), { target: el, offset: ['start end', 'start 65%'] }),
+      scroll((p) => ((exit = p), paint()), { target: el, offset: ['end 30%', 'end start'] }),
+    ];
+  });
+}
+
 /** Architecture diagrams: nodes pop, connectors draw. */
 function flows(scope) {
   return [...scope.querySelectorAll('[data-flow]')].map((el) => {
@@ -350,7 +380,7 @@ function giant(scope) {
 
 /** Mount everything for a page container; returns cleanups. */
 export function initPage(scope) {
-  return [revealText, reveal, scrub, magnetic, tilt, counters, hpan, marquee, rows, stack, flows, unveil, giant]
+  return [revealText, reveal, scrub, magnetic, tilt, counters, hpan, cardFlow, marquee, rows, stack, flows, unveil, giant]
     .flatMap((fn) => fn(scope))
     .filter((f) => typeof f === 'function');
 }

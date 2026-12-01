@@ -188,14 +188,15 @@ export function initGL(canvas, { reduce = false } = {}) {
   let spin = 0;
   let stateName = 'home';
   let introduced = false;
+  let wasIdle = false;
 
   function setState(name, silent) {
     stateName = STATES[name] ? name : 'home';
     const s = STATES[stateName];
     const narrow = innerWidth < 768;
     target.x = narrow ? 0.15 : s.x * Math.min(1, camera.aspect / 1.6);
-    target.y = narrow ? 1.3 : s.y;
-    target.s = narrow ? s.s * 0.62 : s.s;
+    target.y = narrow ? 1.5 : s.y;
+    target.s = narrow ? s.s * 0.54 : s.s;
     if (!silent) pulse();
   }
   const pulse = (strength = 1) => (pulseV = Math.max(pulseV, strength));
@@ -205,6 +206,7 @@ export function initGL(canvas, { reduce = false } = {}) {
     camera.aspect = innerWidth / innerHeight;
     camera.updateProjectionMatrix();
     setState(stateName, true);
+    wasIdle = false; // setSize clears the canvas: the loop redraws once even if the blob is hidden
     if (reduce) render(0);
   }
 
@@ -224,20 +226,26 @@ export function initGL(canvas, { reduce = false } = {}) {
     spinV *= Math.pow(0.08, dt);
     spin += spinV * dt;
 
-    const k = 1 - Math.pow(0.0025, dt); // frame-rate independent ease
+    const k = dt ? 1 - Math.pow(0.0025, dt) : 1; // frame-rate independent ease; dt 0 (reduced motion) snaps
     uniforms.uAmp.value += (target.amp + speed * 0.02 + pulseV * 0.25 - uniforms.uAmp.value) * k;
     uniforms.uFreq.value = 0.85 + pulseV * 0.25;
 
-    // once past the hero, dock to the right edge as a small companion so body copy stays clean
+    // once past the hero: desktop docks it to the right edge as a small companion;
+    // phones have no spare edge, so it floats up and shrinks away, leaving the copy clean
     const edgeX = Math.tan(THREE.MathUtils.degToRad(camera.fov / 2)) * camera.position.z * camera.aspect * 0.9;
     const narrow = innerWidth < 768;
-    const dock = narrow && STATES[stateName].dockNarrow ? 1 : THREE.MathUtils.smoothstep(screens, 0.15, 0.9);
-    const tx = THREE.MathUtils.lerp(target.x, narrow ? edgeX * 1.35 : edgeX, dock);
-    const ty = THREE.MathUtils.lerp(target.y, -0.4, dock);
+    const dock = narrow && STATES[stateName].dockNarrow ? 1 : THREE.MathUtils.smoothstep(screens, narrow ? 0.05 : 0.15, narrow ? 0.6 : 0.9);
+    const tx = narrow ? target.x : THREE.MathUtils.lerp(target.x, edgeX, dock);
+    const ty = THREE.MathUtils.lerp(target.y, narrow ? target.y + 1.6 : -0.4, dock);
     cur.x += (tx + pointer.x * 0.06 - cur.x) * k * 0.8;
     cur.y += (ty + pointer.y * 0.05 - cur.y) * k * 0.8;
-    const sTarget = introduced ? THREE.MathUtils.lerp(target.s, narrow ? 0.28 : 0.42, dock) * (1 + pulseV * 0.18) : 0.001;
-    cur.s += (sTarget - cur.s) * k * 0.6;
+    const sTarget = introduced ? THREE.MathUtils.lerp(target.s, narrow ? 0 : 0.42, dock) * (1 + pulseV * 0.18) : 0.001;
+    cur.s += (sTarget - cur.s) * k * (narrow ? 1 : 0.6);
+    const bandsTo = introduced ? (narrow ? 1 - dock : 1) : 0;
+    // hidden on a phone: stop drawing (the transmission pass is the costly part); canvas keeps the last frame
+    const idle = cur.s < 0.004 && sTarget < 0.004 && bands.material.opacity < 0.01 && bandsTo === 0;
+    if (idle && wasIdle) return;
+    wasIdle = idle;
     cur.rx += (-pointer.y * 0.12 - cur.rx) * k;
     cur.ry += (pointer.x * 0.15 - cur.ry) * k;
 
@@ -245,7 +253,7 @@ export function initGL(canvas, { reduce = false } = {}) {
     rig.scale.setScalar(Math.max(cur.s, 0.001));
     blob.rotation.set(cur.rx + t * 0.05 + spin * 0.3, cur.ry + t * 0.08 + spin, 0);
     bands.position.set(cur.x * 0.6, cur.y * 0.6, -3.2);
-    bands.material.opacity += ((introduced ? 1 : 0) - bands.material.opacity) * k * 0.3;
+    bands.material.opacity += (bandsTo - bands.material.opacity) * k * (narrow ? 0.8 : 0.3);
 
     renderer.render(scene, camera);
   }

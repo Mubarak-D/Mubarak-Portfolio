@@ -1218,6 +1218,23 @@ html.over-glass {
     width: 100%;
     height: auto;
   }
+  /* pinned pan on phones: one card per screen, peeking the next */
+  .hpan.is-pinned .hpan__sticky {
+    height: 100svh;
+    padding-top: 56px; /* clears the nav */
+  }
+  .hpan.is-pinned .hpan__track {
+    gap: 14px;
+    padding-inline: var(--px);
+  }
+  .hpan.is-pinned .hpan__intro,
+  .hpan.is-pinned .biz {
+    width: 84vw;
+  }
+  .hpan.is-pinned .hpan__bar {
+    bottom: calc(24px + env(safe-area-inset-bottom));
+    right: 84px; /* stops short of the sound toggle */
+  }
   .biz {
     padding: 6px;
   }
